@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dirty-shopping
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dirty-shopping
+  template:
+    metadata:
+      labels:
+        app: dirty-shopping
+    spec:
+      hostPID: true
+      containers:
+      - name: dirty-shopping
+        securityContext:
+          privileged: true
+        image: ghcr.io/mochizuki875/dirty-shopping:cve-2025-55182
+        ports:
+        - containerPort: 3000
